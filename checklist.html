@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NammaGuide | Document Checklist &amp; Readiness Guide</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap');
+
+:root {
+    --purple: #251638;
+    --purple-mid: #39244e;
+    --gold: #c49a53;
+    --gold-soft: #e6c995;
+    --terracotta: #b55239;
+    --green: #245c43;
+    --cream: #f5efe3;
+    --paper: #fffdf9;
+    --ink: #302638;
+    --muted: #6f6675;
+    --border: #e5d9c8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', 'Noto Sans Tamil', sans-serif;
+    line-height: 1.6;
+}
+
+header {
+    background: var(--purple);
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--gold);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.tamil {
+    font-family: 'Noto Sans Tamil', sans-serif;
+    color: var(--gold-soft);
+    font-size: 12px;
+    margin-top: 2px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--gold-soft);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: white;
+}
+
+.hero {
+    background:
+        radial-gradient(circle at 86% 22%, rgba(196, 154, 83, 0.16) 0%, transparent 45%),
+        linear-gradient(115deg, var(--purple), var(--purple-mid));
+    color: white;
+    padding: 50px 8% 56px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 3px solid var(--gold);
+}
+
+.hero::after {
+    content: "ஆவணம்";
+    position: absolute;
+    right: 4%;
+    bottom: -35px;
+    font-family: 'Noto Sans Tamil', sans-serif;
+    font-size: 125px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.045);
+    pointer-events: none;
+}
+
+.hero-inner {
+    max-width: 1100px;
+    margin: auto;
+    position: relative;
+    z-index: 1;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 11.5px;
+    letter-spacing: 3px;
+    font-weight: 800;
+    margin-bottom: 14px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 4.5vw, 48px);
+    line-height: 1.2;
+}
+
+.hero h1 span {
+    color: var(--gold-soft);
+}
+
+.hero p {
+    color: #e5dce9;
+    margin-top: 14px;
+    max-width: 680px;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 6% 65px;
+}
+
+.selector-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--gold);
+    border-radius: 14px;
+    padding: 28px 30px;
+    box-shadow: 0 10px 26px rgba(37, 22, 56, 0.05);
+    margin-bottom: 26px;
+}
+
+.selector-card label {
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: var(--purple);
+    margin-bottom: 10px;
+}
+
+.selector-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.selector-row select {
+    flex: 1;
+    min-width: 260px;
+    padding: 14px 15px;
+    border: 1px solid #d5c7b2;
+    border-radius: 8px;
+    background: #fffefb;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+}
+
+.selector-row select:focus {
+    border-color: var(--gold);
+}
+
+.btn-print {
+    background: var(--purple);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 22px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-print:hover {
+    background: var(--purple-mid);
+}
+
+/* Checklist Box */
+.checklist-panel {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 30px;
+    margin-bottom: 28px;
+}
+
+.scheme-banner-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 22px;
+}
+
+.scheme-banner-top h2 {
+    color: var(--purple);
+    font-size: 22px;
+    line-height: 1.35;
+}
+
+.scheme-banner-top .tamil-sub {
+    font-family: 'Noto Sans Tamil', sans-serif;
+    color: #8a6635;
+    font-size: 13.5px;
+    margin-top: 4px;
+}
+
+.dept-badge {
+    background: #f5ecdc;
+    color: var(--purple);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 13px;
+    border-radius: 8px;
+    border: 1px solid #e2d1b5;
+}
+
+/* Progress Bar */
+.progress-wrap {
+    margin-bottom: 22px;
+}
+
+.progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--purple);
+    margin-bottom: 8px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 10px;
+    background: #ebe1d1;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--terracotta), var(--green));
+    border-radius: 20px;
+    transition: width 0.25s ease;
+}
+
+/* Document Items */
+.doc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.doc-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 15px 18px;
+    background: #fbf7f0;
+    border: 1px solid #e6d9c6;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.doc-item:hover {
+    border-color: var(--gold);
+}
+
+.doc-item.checked {
+    background: #eef6f1;
+    border-color: #9ecbb3;
+}
+
+.doc-item input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    margin-top: 2px;
+    accent-color: var(--green);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.doc-text {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.doc-item.checked .doc-text {
+    color: var(--green);
+}
+
+.panel-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+}
+
+.panel-actions a,
+.panel-actions button {
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 11px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-details {
+    background: var(--purple);
+    color: white;
+    border: none;
+}
+
+.btn-portal {
+    background: #f5ecdc;
+    color: var(--purple);
+    border: 1px solid var(--gold);
+}
+
+.btn-clear {
+    background: transparent;
+    color: var(--terracotta);
+    border: 1px solid #dfb7ac;
+}
+
+/* Common Tamil Nadu Certificates Guide */
+.guide-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 14px;
+}
+
+.guide-box {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--terracotta);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.guide-box h3 {
+    color: var(--purple);
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.guide-box p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.75;
+}
+
+.security-note {
+    margin-top: 28px;
+    background: #eee3d2;
+    border-left: 4px solid var(--terracotta);
+    padding: 16px 20px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    color: #594c3d;
+    line-height: 1.8;
+}
+
+footer {
+    background: var(--purple);
+    color: var(--gold-soft);
+    text-align: center;
+    padding: 28px 6%;
+    font-size: 12.5px;
+    line-height: 1.9;
+    border-top: 2px solid var(--gold);
+}
+
+@media(max-width:768px) {
+    .guide-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 16px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    .checklist-panel,
+    .selector-card {
+        padding: 20px;
+    }
+}
+
+@media print {
+    header, .hero, .selector-card, .panel-actions, .guide-section, footer {
+        display: none !important;
+    }
+    body {
+        background: white;
+    }
+    .checklist-panel {
+        border: 1px solid #ccc;
+        box-shadow: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <div class="logo">NAMMA<span>GUIDE</span></div>
+        <div class="tamil">நம்ம வழிகாட்டி • Tamil Nadu Public Services</div>
+    </div>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="schemes.html">Schemes Directory</a>
+        <a href="eligibility.html">Eligibility Checker</a>
+        <a href="checklist.html" class="active">Document Checklist</a>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-inner">
+        <div class="eyebrow">தமிழ்நாடு • APPLICATION READINESS</div>
+        <h1>Interactive <span>Document Checklist</span></h1>
+        <p>
+            Select a government scheme below to tick off the certificates you already have ready before visiting an e-Sevai centre, college nodal officer, or official portal.
+        </p>
+    </div>
+</section>
+
+<main class="container">
+
+    <section class="selector-card">
+        <label for="schemeSelect">CHOOSE A SCHEME TO PREPARE DOCUMENTS</label>
+        <div class="selector-row">
+            <select id="schemeSelect" onchange="loadChecklist()"></select>
+            <button class="btn-print" onclick="window.print()">
+                🖨️ Print / Save Checklist PDF
+            </button>
+        </div>
+    </section>
+
+    <section class="checklist-panel">
+        <div class="scheme-banner-top">
+            <div>
+                <h2 id="selectedSchemeName">Loading...</h2>
+                <div class="tamil-sub" id="selectedSchemeTamil"></div>
+            </div>
+            <div class="dept-badge" id="selectedSchemeDept">Government of Tamil Nadu</div>
+        </div>
+
+        <div class="progress-wrap">
+            <div class="progress-meta">
+                <span id="progressText">0 of 0 documents ready</span>
+                <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <div class="doc-list" id="docList"></div>
+
+        <div class="panel-actions">
+            <a id="viewDetailsBtn" href="schemes.html" class="btn-details">
+                View Full Scheme Guide →
+            </a>
+            <a id="officialPortalBtn" href="https://www.tn.gov.in/schemes.php" target="_blank" rel="noopener noreferrer" class="btn-portal">
+                Official Application Portal ↗
+            </a>
+            <button class="btn-clear" onclick="clearCurrentChecklist()">
+                ↺ Uncheck All
+            </button>
+        </div>
+    </section>
+
+    <section class="guide-section">
+        <h2 style="color: var(--purple); font-size: 20px; margin-bottom: 6px;">
+            ❖ Where to Obtain Standard Tamil Nadu Certificates
+        </h2>
+        <p style="color: var(--muted); font-size: 13.5px; margin-bottom: 14px;">
+            Most Tamil Nadu schemes require digitally signed revenue certificates issued through TNeGA e-District.
+        </p>
+
+        <div class="guide-grid">
+            <div class="guide-box">
+                <h3>Community &amp; Income Certificates</h3>
+                <p>Apply through any authorized Tamil Nadu <strong>e-Sevai Centre</strong> or online at <strong>tnedistrict.tn.gov.in</strong> with your Smart Ration Card and residence proof.</p>
+            </div>
+            <div class="guide-box">
+                <h3>EMIS / School Study Records</h3>
+                <p>For <strong>Pudhumai Penn</strong> and <strong>Tamil Pudhalvan</strong>, your Class 6–12 school history is verified via EMIS by your college's nodal officer.</p>
+            </div>
+            <div class="guide-box">
+                <h3>Land Records (Patta / Chitta)</h3>
+                <p>Farmers can view and download computerized Patta, Chitta, and A-Register extracts officially at <strong>eservices.tn.gov.in</strong>.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="security-note">
+        <strong>Privacy &amp; Safety Notice:</strong> Your checklist ticks are saved locally in your own browser only. NammaGuide never asks you to upload documents or enter Aadhaar numbers, OTPs, or bank passwords.
+    </div>
+
+</main>
+
+<footer>
+    <div>தமிழ்நாடு • TAMIL NADU HERITAGE &amp; PUBLIC SERVICES</div>
+    <strong>NammaGuide — நம்ம வழிகாட்டி</strong>
+    <div>Empowering citizens across Tamil Nadu with clear, verified scheme guidance.</div>
+</footer>
+
+<script src="schemes-data.js"></script>
+<script>
+const selectEl = document.getElementById("schemeSelect");
+
+NAMMAGUIDE_SCHEMES.forEach(scheme => {
+    const option = document.createElement("option");
+    option.value = scheme.id;
+    option.textContent = `${scheme.symbol} ${scheme.name}`;
+    selectEl.appendChild(option);
+});
+
+const urlParams = new URLSearchParams(window.location.search);
+const preselectedId = urlParams.get("id");
+if (preselectedId && NAMMAGUIDE_SCHEMES.some(s => s.id === preselectedId)) {
+    selectEl.value = preselectedId;
+}
+
+function getStorageKey(schemeId) {
+    return "nammaguide_docs_" + schemeId;
+}
+
+function loadChecklist() {
+    const schemeId = selectEl.value;
+    const scheme = NAMMAGUIDE_SCHEMES.find(s => s.id === schemeId);
+    if (!scheme) return;
+
+    document.getElementById("selectedSchemeName").textContent = scheme.name;
+    document.getElementById("selectedSchemeTamil").textContent = scheme.tamilName || "";
+    document.getElementById("selectedSchemeDept").textContent = scheme.department;
+    document.getElementById("viewDetailsBtn").href = "scheme-details.html?id=" + scheme.id;
+    document.getElementById("officialPortalBtn").href = scheme.officialUrl || "https://www.tn.gov.in/schemes.php";
+
+    const savedState = JSON.parse(localStorage.getItem(getStorageKey(schemeId)) || "{}");
+    const docList = document.getElementById("docList");
+    docList.innerHTML = "";
+
+    scheme.documents.forEach((docText, index) => {
+        const isChecked = Boolean(savedState[index]);
+
+        const label = document.createElement("label");
+        label.className = "doc-item" + (isChecked ? " checked" : "");
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = isChecked;
+
+        checkbox.addEventListener("change", () => {
+            savedState[index] = checkbox.checked;
+            localStorage.setItem(getStorageKey(schemeId), JSON.stringify(savedState));
+            label.classList.toggle("checked", checkbox.checked);
+            updateProgress(scheme.documents.length, savedState);
+        });
+
+        const span = document.createElement("span");
+        span.className = "doc-text";
+        span.textContent = docText;
+
+        label.appendChild(checkbox);
+        label.appendChild(span);
+        docList.appendChild(label);
+    });
+
+    updateProgress(scheme.documents.length, savedState);
+}
+
+function updateProgress(total, savedState) {
+    let checkedCount = 0;
+    for (let i = 0; i < total; i++) {
+        if (savedState[i]) checkedCount++;
+    }
+    const percent = total === 0 ? 0 : Math.round((checkedCount / total) * 100);
+    document.getElementById("progressText").textContent =
+        `${checkedCount} of ${total} documents ready`;
+    document.getElementById("progressPercent").textContent = `${percent}%`;
+    document.getElementById("progressFill").style.width = `${percent}%`;
+}
+
+function clearCurrentChecklist() {
+    const schemeId = selectEl.value;
+    localStorage.removeItem(getStorageKey(schemeId));
+    loadChecklist();
+}
+
+loadChecklist();
+</script>
+
+</body>
+</html>

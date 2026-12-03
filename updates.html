@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NammaGuide | Official Portals &amp; Status Guidance</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap');
+
+:root {
+    --purple: #251638;
+    --purple-mid: #39244e;
+    --gold: #c49a53;
+    --gold-soft: #e6c995;
+    --terracotta: #b55239;
+    --green: #245c43;
+    --cream: #f5efe3;
+    --paper: #fffdf9;
+    --ink: #302638;
+    --muted: #6f6675;
+    --border: #e5d9c8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', 'Noto Sans Tamil', sans-serif;
+    line-height: 1.6;
+}
+
+header {
+    background: var(--purple);
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--gold);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.tamil {
+    font-family: 'Noto Sans Tamil', sans-serif;
+    color: var(--gold-soft);
+    font-size: 12px;
+    margin-top: 2px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: var(--gold-soft);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: white;
+}
+
+.hero {
+    background:
+        radial-gradient(circle at 86% 22%, rgba(196, 154, 83, 0.16) 0%, transparent 45%),
+        linear-gradient(115deg, var(--purple), var(--purple-mid));
+    color: white;
+    padding: 50px 8% 56px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 3px solid var(--gold);
+}
+
+.hero::after {
+    content: "அறிவிப்பு";
+    position: absolute;
+    right: 4%;
+    bottom: -35px;
+    font-family: 'Noto Sans Tamil', sans-serif;
+    font-size: 118px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.045);
+    pointer-events: none;
+}
+
+.hero-inner {
+    max-width: 1100px;
+    margin: auto;
+    position: relative;
+    z-index: 1;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 11.5px;
+    letter-spacing: 3px;
+    font-weight: 800;
+    margin-bottom: 14px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 4.5vw, 48px);
+    line-height: 1.2;
+}
+
+.hero h1 span {
+    color: var(--gold-soft);
+}
+
+.hero p {
+    color: #e5dce9;
+    margin-top: 14px;
+    max-width: 680px;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 6% 65px;
+}
+
+.section-heading {
+    color: var(--purple);
+    font-size: 22px;
+    margin-bottom: 6px;
+}
+
+.section-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.portal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-bottom: 36px;
+}
+
+.portal-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--gold);
+    border-radius: 13px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: 0.2s;
+}
+
+.portal-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(37, 22, 56, 0.07);
+}
+
+.portal-badge {
+    align-self: flex-start;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: #eef6f1;
+    color: var(--green);
+}
+
+.portal-card h3 {
+    color: var(--purple);
+    font-size: 18px;
+}
+
+.portal-card p {
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.75;
+    flex: 1;
+}
+
+.portal-card a {
+    align-self: flex-start;
+    margin-top: 6px;
+    background: var(--purple);
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.portal-card a:hover {
+    background: var(--purple-mid);
+}
+
+.safety-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--green);
+    border-radius: 13px;
+    padding: 28px;
+    margin-bottom: 26px;
+}
+
+.safety-card h2 {
+    color: var(--purple);
+    font-size: 20px;
+    margin-bottom: 14px;
+}
+
+.safety-list {
+    padding-left: 20px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.95;
+}
+
+.safety-list li::marker {
+    color: var(--green);
+}
+
+.disclaimer {
+    background: #eee3d2;
+    border-left: 4px solid var(--terracotta);
+    padding: 16px 20px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    color: #594c3d;
+    line-height: 1.8;
+}
+
+footer {
+    background: var(--purple);
+    color: var(--gold-soft);
+    text-align: center;
+    padding: 28px 6%;
+    font-size: 12.5px;
+    line-height: 1.9;
+    border-top: 2px solid var(--gold);
+}
+
+@media(max-width:768px) {
+    .portal-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 16px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    .safety-card {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <div class="logo">NAMMA<span>GUIDE</span></div>
+        <div class="tamil">நம்ம வழிகாட்டி • Tamil Nadu Public Services</div>
+    </div>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="schemes.html">Schemes Directory</a>
+        <a href="eligibility.html">Eligibility Checker</a>
+        <a href="checklist.html">Document Checklist</a>
+        <a href="updates.html" class="active">Official Portals</a>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-inner">
+        <div class="eyebrow">தமிழ்நாடு • OFFICIAL CHANNELS &amp; STATUS</div>
+        <h1>Official Portals &amp; <span>Status Guidance</span></h1>
+        <p>
+            Verify latest Government Orders (G.O.s), application windows, scholarship timelines, and beneficiary payment status directly on authentic Tamil Nadu and Central Government portals.
+        </p>
+    </div>
+</section>
+
+<main class="container">
+
+    <h2 class="section-heading">❖ Verified Tamil Nadu &amp; Central Service Portals</h2>
+    <p class="section-sub">Use these direct official portals to track applications, download certificates, or read new scheme notifications.</p>
+
+    <div class="portal-grid">
+        <article class="portal-card">
+            <span class="portal-badge">Official State Directory</span>
+            <h3>Government of Tamil Nadu — Schemes Portal</h3>
+            <p>Browse department-wise schemes, Government Orders (G.O.s), and official circulars published by the Government of Tamil Nadu.</p>
+            <a href="https://www.tn.gov.in/schemes.php" target="_blank" rel="noopener noreferrer">Open tn.gov.in/schemes.php ↗</a>
+        </article>
+
+        <article class="portal-card">
+            <span class="portal-badge">Certificates &amp; Pensions</span>
+            <h3>TNeGA e-District &amp; e-Sevai Portal</h3>
+            <p>Apply for Community, Income, Nativity, and First Graduate certificates, or track Social Security Pension status online.</p>
+            <a href="https://tnedistrict.tn.gov.in/" target="_blank" rel="noopener noreferrer">Open tnedistrict.tn.gov.in ↗</a>
+        </article>
+
+        <article class="portal-card">
+            <span class="portal-badge">Students &amp; Scholarships</span>
+            <h3>Tamil Nadu State Scholarship Portal (SSP)</h3>
+            <p>Check Post-Matric and Pre-Matric scholarship eligibility, academic year renewal windows, and DBT disbursement status.</p>
+            <a href="https://ssp.tn.gov.in/" target="_blank" rel="noopener noreferrer">Open ssp.tn.gov.in ↗</a>
+        </article>
+
+        <article class="portal-card">
+            <span class="portal-badge">Women's Basic Income</span>
+            <h3>Kalaignar Magalir Urimai Thittam (KMUT)</h3>
+            <p>Official portal for checking application/appeal status and government announcements regarding monthly ₹1,000 assistance.</p>
+            <a href="https://kmut.tn.gov.in/" target="_blank" rel="noopener noreferrer">Open kmut.tn.gov.in ↗</a>
+        </article>
+
+        <article class="portal-card">
+            <span class="portal-badge">Healthcare &amp; Insurance</span>
+            <h3>CM Comprehensive Health Insurance (CMCHISTN)</h3>
+            <p>Verify family enrollment status, search empanelled government and private hospitals, and check covered medical procedures.</p>
+            <a href="https://www.cmchistn.com/" target="_blank" rel="noopener noreferrer">Open cmchistn.com ↗</a>
+        </article>
+
+        <article class="portal-card">
+            <span class="portal-badge">Farmers &amp; Land Records</span>
+            <h3>PM-KISAN &amp; TN Land e-Services</h3>
+            <p>Check PM-KISAN installment status and e-KYC updates, or verify computerized Patta/Chitta records in Tamil Nadu.</p>
+            <a href="https://pmkisan.gov.in/" target="_blank" rel="noopener noreferrer">Open pmkisan.gov.in ↗</a>
+        </article>
+    </div>
+
+    <section class="safety-card">
+        <h2>❖ How to Verify Authentic Government Links</h2>
+        <ul class="safety-list">
+            <li><strong>Check the Domain Ending:</strong> Official Tamil Nadu and Indian Government websites end in <strong>.tn.gov.in</strong>, <strong>.gov.in</strong>, or <strong>.nic.in</strong> (along with verified portals like <strong>cmchistn.com</strong>).</li>
+            <li><strong>Beware of Forwarded WhatsApp Links:</strong> Never click shortened links or third-party APK files claiming "instant ₹1,000 approval" or "free laptop registration."</li>
+            <li><strong>Protect Sensitive Credentials:</strong> Never share OTPs, bank PINs, or personal ID numbers on unofficial websites or over phone calls.</li>
+            <li><strong>Visit Authorized e-Sevai Centres:</strong> If you need in-person help submitting an application, visit an official Tamil Nadu e-Sevai centre or your local Block/Taluk office.</li>
+        </ul>
+    </section>
+
+    <div class="disclaimer">
+        <strong>Note on Live Announcements:</strong> NammaGuide does not host live government databases or accept online applications. Always rely on the official portals linked above or announcements from District Collectorates for active deadlines and Government Orders.
+    </div>
+
+</main>
+
+<footer>
+    <div>தமிழ்நாடு • TAMIL NADU HERITAGE &amp; PUBLIC SERVICES</div>
+    <strong>NammaGuide — நம்ம வழிகாட்டி</strong>
+    <div>Empowering citizens across Tamil Nadu with clear, verified scheme guidance.</div>
+</footer>
+
+</body>
+</html>

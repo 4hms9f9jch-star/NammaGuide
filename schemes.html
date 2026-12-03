@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NammaGuide | Tamil Nadu Scheme Directory</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap');
+
+:root {
+    --purple: #251638;
+    --purple-light: #39244e;
+    --gold: #c49a53;
+    --cream: #f5efe3;
+    --white: #fffdf9;
+    --text: #302638;
+    --muted: #817887;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', 'Noto Sans Tamil', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+}
+
+header {
+    background: var(--purple);
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--gold);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.tamil {
+    color: #e6c995;
+    font-family: 'Noto Sans Tamil', sans-serif;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+header a {
+    color: #e6c995;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.hero {
+    background:
+        linear-gradient(110deg, #241535, #493052);
+    color: white;
+    padding: 65px 8%;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "தமிழ்";
+    position: absolute;
+    right: 5%;
+    bottom: -45px;
+    font-family: 'Noto Sans Tamil', sans-serif;
+    font-size: 150px;
+    color: rgba(255,255,255,.05);
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 54px);
+    line-height: 1.2;
+}
+
+.hero h1 span {
+    color: #e6c995;
+}
+
+.hero p {
+    max-width: 650px;
+    color: #e5dce9;
+    line-height: 1.8;
+    margin-top: 18px;
+    font-size: 15px;
+}
+
+.decoration {
+    color: var(--gold);
+    margin-top: 25px;
+    letter-spacing: 8px;
+}
+
+.container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 45px 6%;
+}
+
+.heading {
+    margin-bottom: 25px;
+}
+
+.heading small {
+    color: #98723d;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.heading h2 {
+    color: var(--purple);
+    font-family: 'Noto Sans Tamil', sans-serif;
+    font-size: 27px;
+    margin-top: 8px;
+}
+
+.heading p {
+    color: var(--muted);
+    margin-top: 7px;
+    font-size: 14px;
+}
+
+.search-area {
+    background: var(--white);
+    border: 1px solid #e5d9c8;
+    padding: 20px;
+    border-radius: 13px;
+    margin-bottom: 25px;
+}
+
+.search-area label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--purple);
+    margin-bottom: 10px;
+}
+
+.search-row {
+    display: flex;
+    gap: 10px;
+}
+
+.search-row input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid #d9cdbd;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+.search-row input:focus {
+    border-color: var(--gold);
+}
+
+button {
+    font-family: inherit;
+}
+
+.search-row button {
+    background: var(--purple);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0 24px;
+    cursor: pointer;
+}
+
+.filters-title {
+    color: var(--purple);
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 13px;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.filter {
+    border: 1px solid #d8cbb8;
+    background: transparent;
+    color: var(--purple);
+    padding: 11px 17px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.filter:hover,
+.filter.active {
+    background: var(--purple);
+    color: white;
+    border-color: var(--purple);
+}
+
+.results {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 17px;
+}
+
+.results strong {
+    color: var(--purple);
+}
+
+.scheme-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--white);
+    border: 1px solid #e5d9c8;
+    border-radius: 12px;
+    padding: 23px;
+    display: flex;
+    flex-direction: column;
+    min-height: 240px;
+    transition: .25s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+    box-shadow: 0 12px 25px rgba(37,22,56,.09);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.category {
+    font-size: 10px;
+    font-weight: 800;
+    color: #96703c;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+}
+
+.symbol {
+    color: var(--gold);
+    font-size: 22px;
+}
+
+.card h3 {
+    color: var(--purple);
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 10px;
+    flex: 1;
+}
+
+.card a {
+    display: inline-block;
+    margin-top: 20px;
+    color: #805c2e;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.card a:hover {
+    text-decoration: underline;
+    color: var(--purple);
+}
+
+.empty {
+    display: none;
+    text-align: center;
+    background: var(--white);
+    border-radius: 12px;
+    padding: 45px 20px;
+    color: var(--muted);
+}
+
+.empty h3 {
+    color: var(--purple);
+    margin-bottom: 10px;
+}
+
+.reset {
+    display: block;
+    margin: 25px auto;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--purple);
+    padding: 11px 22px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.reset:hover {
+    background: var(--purple);
+    color: white;
+}
+
+.notice {
+    background: #eee3d2;
+    border-left: 4px solid var(--gold);
+    padding: 18px;
+    border-radius: 5px;
+    margin-top: 35px;
+    color: #5d4d3b;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+footer {
+    background: var(--purple);
+    color: #e6c995;
+    text-align: center;
+    padding: 30px;
+    font-size: 13px;
+    line-height: 2;
+}
+
+@media(max-width:850px) {
+    .scheme-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width:550px) {
+    .scheme-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .search-row {
+        flex-direction: column;
+    }
+
+    .search-row button {
+        padding: 14px;
+    }
+
+    header {
+        padding: 17px 5%;
+    }
+
+    .hero {
+        padding: 45px 7%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <div class="logo">NAMMA<span>GUIDE</span></div>
+        <div class="tamil">நம்ம வழிகாட்டி</div>
+    </div>
+
+    <a href="https://www.tn.gov.in/schemes.php" target="_blank">
+        Official Government Portal ↗
+    </a>
+</header>
+
+<section class="hero">
+    <div class="eyebrow">தமிழ்நாடு • TAMIL NADU</div>
+
+    <h1>
+        Government Schemes.<br>
+        <span>For Every Citizen.</span>
+    </h1>
+
+    <p>
+        From education and agriculture to healthcare and social welfare,
+        discover government schemes and opportunities available to
+        the people of Tamil Nadu.
+    </p>
+
+    <div class="decoration">✦ ━━━━━ ❖ ━━━━━ ✦</div>
+</section>
+
+<main class="container">
+
+    <div class="heading">
+        <small>EXPLORE • DISCOVER • BENEFIT</small>
+        <h2>அரசுத் திட்டங்கள்</h2>
+        <p>Discover government schemes across Tamil Nadu.</p>
+    </div>
+
+    <div class="search-area">
+        <label for="searchInput">SEARCH GOVERNMENT SCHEMES</label>
+
+        <div class="search-row">
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Try scholarship, farmers, education..."
+            >
+
+            <button onclick="filterSchemes()">Search</button>
+        </div>
+    </div>
+
+    <div class="filters-title">Browse by category</div>
+
+    <div class="filters">
+        <button class="filter active" data-category="all">All Schemes</button>
+        <button class="filter" data-category="education">Education</button>
+        <button class="filter" data-category="agriculture">Agriculture</button>
+        <button class="filter" data-category="welfare">Social Welfare</button>
+        <button class="filter" data-category="business">Business</button>
+    </div>
+
+    <div class="results">
+        <span id="resultCount">Loading schemes...</span>
+        <span>Tamil Nadu Government Directory</span>
+    </div>
+
+    <div class="scheme-grid" id="schemeGrid"></div>
+
+    <div class="empty" id="emptyMessage">
+        <h3>No schemes found</h3>
+        <p>Try a different search word or choose another category.</p>
+    </div>
+
+    <button class="reset" onclick="resetFilters()">
+        ↻ Show All Schemes
+    </button>
+
+    <div class="notice">
+        <strong>Important:</strong> This is an initial catalogue.
+        Scheme availability, eligibility, benefits and application
+        conditions can change. Please verify the latest information
+        with the responsible government department before applying.
+        NammaGuide does not approve applications or access private
+        beneficiary records.
+    </div>
+
+</main>
+
+<footer>
+    <div>தமிழ்நாடு • TAMIL NADU</div>
+    <strong>NammaGuide</strong>
+    <div>Your guide to Tamil Nadu government schemes and services.</div>
+</footer>
+
+<script>
+
+const schemes = [
+
+    {
+        id: "pre-matric-scholarship",
+        name: "Pre-Matric Scholarship Scheme",
+        category: "education",
+        department: "BC, MBC & Minorities Welfare",
+        description: "Scholarship scheme listed in the Tamil Nadu Government directory.",
+        search: "student school scholarship pre matric",
+        symbol: "📚"
+    },
+
+    {
+        id: "post-matric-scholarship",
+        name: "Post-Matric Scholarship",
+        category: "education",
+        department: "BC, MBC & Minorities Welfare",
+        description: "Scholarship entry for studies from Class 11 through research level.",
+        search: "college university student education scholarship",
+        symbol: "🎓"
+    },
+
+    {
+        id: "free-education-scheme",
+        name: "Free Education Scheme",
+        category: "education",
+        department: "BC, MBC & Minorities Welfare",
+        description: "Education assistance scheme listed in the official directory.",
+        search: "free education students school college",
+        symbol: "📖"
+    },
+
+    {
+        id: "free-education-diploma",
+        name: "Free Education Scholarship – Diploma",
+        category: "education",
+        department: "BC, MBC & Minorities Welfare",
+        description: "Listed scholarship for three-year diploma and polytechnic courses.",
+        search: "diploma polytechnic technical education",
+        symbol: "🏫"
+    },
+
+    {
+        id: "free-education-professional",
+        name: "Free Education Scholarship – Professional Courses",
+        category: "education",
+        department: "BC, MBC & Minorities Welfare",
+        description: "Listed for professional courses including engineering, medicine, agriculture, veterinary science and law.",
+        search: "engineering medical agriculture veterinary law",
+        symbol: "🎓"
+    },
+
+    {
+        id: "district-level-prizes",
+        name: "District-Level Prizes – Public Examinations",
+        category: "education",
+        department: "BC, MBC & Minorities Welfare",
+        description: "Recognition scheme listed for 10th and 12th standard public examination students.",
+        search: "school student examination award prizes",
+        symbol: "🏆"
+    },
+
+    {
+        id: "perarignar-anna-award",
+        name: "Perarignar Anna Memorial Award",
+        category: "education",
+        department: "BC, MBC & Minorities Welfare",
+        description: "Student award scheme listed in the official government directory.",
+        search: "anna memorial student award education",
+        symbol: "🏅"
+    },
+
+    {
+        id: "milch-animal-loan",
+        name: "Milch Animal Loan Schemes",
+        category: "agriculture",
+        department: "BC, MBC & Minorities Welfare directory listing",
+        description: "A milch animal loan scheme entry listed in the government directory.",
+        search: "cow cattle milk dairy animal farmer loan",
+        symbol: "🐄"
+    },
+
+    {
+        id: "small-medium-farmers-grant",
+        name: "Grant-cum-Loan Scheme for Small and Medium Farmers",
+        category: "agriculture",
+        department: "BC, MBC & Minorities Welfare directory listing",
+        description: "Farmer assistance scheme entry listed in the government directory.",
+        search: "farmer agriculture loan grant small medium",
+        symbol: "🌾"
+    },
+
+    {
+        id: "pudhumai-penn",
+        name: "Pudhumai Penn Scheme",
+        category: "education",
+        department: "Social Welfare and Women Empowerment",
+        description: "Higher education assistance scheme for eligible girl students. Check current official conditions.",
+        search: "women girls student higher education pudhumai penn",
+        symbol: "👩‍🎓"
+    },
+
+    {
+        id: "tamil-pudhalvan",
+        name: "Tamil Pudhalvan Scheme",
+        category: "education",
+        department: "Tamil Nadu Government",
+        description: "Higher education assistance scheme for eligible boy students. Check current official conditions.",
+        search: "boys students higher education tamil pudhalvan",
+        symbol: "🎓"
+    },
+
+    {
+        id: "magalir-urimai",
+        name: "Kalaignar Magalir Urimai Thittam",
+        category: "welfare",
+        department: "Special Programme Implementation Department",
+        description: "Women's monthly financial assistance programme. Check the latest official eligibility and application information.",
+        search: "women monthly assistance family financial welfare",
+        symbol: "👩"
+    },
+
+    {
+        id: "cm-breakfast-scheme",
+        name: "Chief Minister's Breakfast Scheme",
+        category: "welfare",
+        department: "School Education Department",
+        description: "Government programme providing breakfast to eligible schoolchildren.",
+        search: "children school breakfast food nutrition",
+        symbol: "🍲"
+    },
+
+    {
+        id: "social-security-pension",
+        name: "Social Security Pension Schemes",
+        category: "welfare",
+        department: "Revenue and Disaster Management",
+        description: "Government pension programmes including old-age and widow pensions.",
+        search: "senior citizens old age pension widow assistance",
+        symbol: "🤝"
+    },
+
+    {
+        id: "annal-ambedkar-business",
+        name: "Annal Ambedkar Business Champions Scheme",
+        category: "business",
+        department: "Micro, Small and Medium Enterprises",
+        description: "Entrepreneurship support programme for eligible SC/ST entrepreneurs.",
+        search: "business entrepreneur startup msme sc st",
+        symbol: "🏢"
+    }
+
+];
+
+let activeCategory = "all";
+
+function displaySchemes(list) {
+
+    const grid = document.getElementById("schemeGrid");
+    const empty = document.getElementById("emptyMessage");
+
+    grid.innerHTML = "";
+
+    document.getElementById("resultCount").textContent =
+        list.length + " schemes displayed";
+
+    if (list.length === 0) {
+        empty.style.display = "block";
+        return;
+    }
+
+    empty.style.display = "none";
+
+    list.forEach(scheme => {
+
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const categoryName = {
+            education: "Education",
+            agriculture: "Agriculture",
+            welfare: "Social Welfare",
+            business: "Business"
+        };
+
+        card.innerHTML = `
+            <div class="card-top">
+                <span class="category">
+                    ${categoryName[scheme.category]}
+                </span>
+                <span class="symbol">${scheme.symbol}</span>
+            </div>
+
+            <h3>${scheme.name}</h3>
+
+            <p>${scheme.description}</p>
+
+            <p><strong>Department:</strong> ${scheme.department}</p>
+
+            <a href="scheme-details.html?id=${scheme.id}">
+                View Scheme Details →
+            </a>
+        `;
+
+        grid.appendChild(card);
+    });
+}
+
+function filterSchemes() {
+
+    const search = document
+        .getElementById("searchInput")
+        .value.toLowerCase()
+        .trim();
+
+    const filtered = schemes.filter(scheme => {
+
+        const categoryMatch =
+            activeCategory === "all" ||
+            scheme.category === activeCategory;
+
+        const text = (
+            scheme.name + " " +
+            scheme.department + " " +
+            scheme.description + " " +
+            scheme.search
+        ).toLowerCase();
+
+        return categoryMatch && text.includes(search);
+    });
+
+    displaySchemes(filtered);
+}
+
+document.querySelectorAll(".filter").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        document.querySelectorAll(".filter").forEach(item => {
+            item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        activeCategory = button.dataset.category;
+
+        filterSchemes();
+    });
+
+});
+
+document.getElementById("searchInput").addEventListener("input", filterSchemes);
+
+function resetFilters() {
+
+    document.getElementById("searchInput").value = "";
+
+    activeCategory = "all";
+
+    document.querySelectorAll(".filter").forEach(button => {
+        button.classList.remove("active");
+    });
+
+    document.querySelector('[data-category="all"]')
+        .classList.add("active");
+
+    filterSchemes();
+}
+
+displaySchemes(schemes);
+
+</script>
+
+</body>
+</html>
