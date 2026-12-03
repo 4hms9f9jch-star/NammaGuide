@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NammaGuide — நம்ம வழிகாட்டி | Tamil Nadu Government Schemes &amp; Citizen Guide</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap');
+
+:root {
+    --purple: #251638;
+    --purple-mid: #39244e;
+    --gold: #c49a53;
+    --gold-soft: #e6c995;
+    --terracotta: #b55239;
+    --green: #245c43;
+    --cream: #f5efe3;
+    --paper: #fffdf9;
+    --ink: #302638;
+    --muted: #6f6675;
+    --border: #e5d9c8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', 'Noto Sans Tamil', sans-serif;
+    line-height: 1.6;
+}
+
+/* Header */
+header {
+    background: var(--purple);
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--gold);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.tamil {
+    font-family: 'Noto Sans Tamil', sans-serif;
+    color: var(--gold-soft);
+    font-size: 12px;
+    margin-top: 2px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: var(--gold-soft);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: white;
+}
+
+/* Hero Section */
+.hero {
+    background:
+        radial-gradient(circle at 86% 20%, rgba(196, 154, 83, 0.16) 0%, transparent 45%),
+        linear-gradient(115deg, var(--purple), var(--purple-mid));
+    color: white;
+    padding: 54px 7% 64px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 3px solid var(--gold);
+}
+
+.hero::after {
+    content: "தமிழ்நாடு";
+    position: absolute;
+    right: 3%;
+    bottom: -36px;
+    font-family: 'Noto Sans Tamil', sans-serif;
+    font-size: 132px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.045);
+    pointer-events: none;
+}
+
+.hero-grid {
+    max-width: 1160px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 36px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 11.5px;
+    letter-spacing: 3px;
+    font-weight: 800;
+    margin-bottom: 14px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 4.6vw, 52px);
+    line-height: 1.16;
+}
+
+.hero h1 span {
+    color: var(--gold-soft);
+}
+
+.hero p {
+    color: #e5dce9;
+    margin-top: 16px;
+    font-size: 15.5px;
+    line-height: 1.8;
+    max-width: 600px;
+}
+
+/* Search Form in Hero */
+.hero-search {
+    display: flex;
+    gap: 10px;
+    margin-top: 26px;
+    max-width: 580px;
+}
+
+.hero-search input {
+    flex: 1;
+    padding: 15px 18px;
+    border: 1.5px solid rgba(230, 201, 149, 0.45);
+    border-radius: 10px;
+    background: rgba(255, 253, 249, 0.97);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14.5px;
+    outline: none;
+}
+
+.hero-search input:focus {
+    border-color: var(--gold);
+}
+
+.hero-search button {
+    background: var(--gold);
+    color: var(--purple);
+    border: none;
+    border-radius: 10px;
+    padding: 15px 24px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s;
+    white-space: nowrap;
+}
+
+.hero-search button:hover {
+    background: var(--gold-soft);
+}
+
+.hero-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.hero-cta-row a {
+    color: var(--gold-soft);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 15px;
+    border: 1px solid rgba(230, 201, 149, 0.35);
+    border-radius: 20px;
+    transition: 0.2s;
+}
+
+.hero-cta-row a:hover {
+    background: rgba(230, 201, 149, 0.14);
+    color: white;
+}
+
+.hero-visual {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid rgba(196, 154, 83, 0.55);
+    box-shadow: 0 18px 40px rgba(15, 8, 25, 0.35);
+    background: #1d102d;
+}
+
+.hero-visual img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+/* Stats Strip */
+.stats-strip {
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+    padding: 22px 7%;
+}
+
+.stats-inner {
+    max-width: 1160px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    text-align: center;
+}
+
+.stat-item strong {
+    display: block;
+    color: var(--purple);
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.stat-item span {
+    font-size: 12.5px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+/* Main Container */
+.container {
+    max-width: 1160px;
+    margin: auto;
+    padding: 46px 6% 68px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.section-header h2 {
+    color: var(--purple);
+    font-size: 25px;
+}
+
+.section-header p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.view-all-link {
+    color: var(--terracotta);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 800;
+}
+
+.view-all-link:hover {
+    text-decoration: underline;
+}
+
+/* Citizen Category Cards */
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 48px;
+}
+
+.cat-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--gold);
+    border-radius: 13px;
+    padding: 24px;
+    text-decoration: none;
+    color: inherit;
+    transition: 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(37, 22, 56, 0.08);
+    border-top-color: var(--terracotta);
+}
+
+.cat-icon {
+    font-size: 30px;
+}
+
+.cat-card h3 {
+    color: var(--purple);
+    font-size: 18px;
+}
+
+.cat-tamil {
+    font-family: 'Noto Sans Tamil', sans-serif;
+    font-size: 12.5px;
+    color: #8a6635;
+}
+
+.cat-card p {
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.7;
+}
+
+/* Tools Section */
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 48px;
+}
+
+.tool-card {
+    background: linear-gradient(145deg, var(--purple), var(--purple-mid));
+    color: white;
+    border: 1.5px solid var(--gold);
+    border-radius: 14px;
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tool-eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+.tool-card h3 {
+    font-size: 20px;
+    line-height: 1.3;
+}
+
+.tool-card p {
+    color: #e5dce9;
+    font-size: 13.5px;
+    line-height: 1.75;
+    flex: 1;
+}
+
+.tool-card a {
+    align-self: flex-start;
+    background: var(--gold);
+    color: var(--purple);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 10px 18px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.tool-card a:hover {
+    background: var(--gold-soft);
+}
+
+/* Featured Schemes Grid */
+.featured-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 40px;
+}
+
+.scheme-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: 0.2s;
+}
+
+.scheme-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(37, 22, 56, 0.08);
+}
+
+.scheme-thumb {
+    width: 100%;
+    height: 165px;
+    background: #251638;
+    overflow: hidden;
+}
+
+.scheme-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    display: block;
+}
+
+.scheme-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.scheme-tag {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--terracotta);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.scheme-body h3 {
+    color: var(--purple);
+    font-size: 17px;
+    line-height: 1.38;
+}
+
+.scheme-tamil {
+    font-family: 'Noto Sans Tamil', sans-serif;
+    font-size: 12px;
+    color: #8a6635;
+}
+
+.scheme-body p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    flex: 1;
+}
+
+.scheme-body a {
+    margin-top: 8px;
+    display: inline-block;
+    text-align: center;
+    background: var(--purple);
+    color: white;
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 10px 14px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.scheme-body a:hover {
+    background: var(--purple-mid);
+}
+
+.disclaimer {
+    background: #eee3d2;
+    border-left: 4px solid var(--terracotta);
+    padding: 16px 20px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    color: #594c3d;
+    line-height: 1.8;
+}
+
+footer {
+    background: var(--purple);
+    color: var(--gold-soft);
+    text-align: center;
+    padding: 28px 6%;
+    font-size: 12.5px;
+    line-height: 1.9;
+    border-top: 2px solid var(--gold);
+}
+
+@media(max-width:960px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+    }
+    .category-grid,
+    .tools-grid,
+    .featured-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width:640px) {
+    header {
+        padding: 16px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    .stats-inner,
+    .category-grid,
+    .tools-grid,
+    .featured-grid {
+        grid-template-columns: 1fr;
+    }
+    .hero-search {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <div class="logo">NAMMA<span>GUIDE</span></div>
+        <div class="tamil">நம்ம வழிகாட்டி • Tamil Nadu Public Services</div>
+    </div>
+
+    <div class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="schemes.html">Schemes Directory</a>
+        <a href="eligibility.html">Eligibility Checker</a>
+        <a href="checklist.html">Document Checklist</a>
+        <a href="updates.html">Official Portals</a>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-grid">
+        <div>
+            <div class="eyebrow">தமிழ்நாடு • CITIZEN WELFARE PORTAL</div>
+            <h1>Your Trusted Guide to <span>Tamil Nadu Schemes</span></h1>
+            <p>
+                Discover verified Tamil Nadu State and Central Government welfare schemes, check your eligibility privately in seconds, and prepare your exact document checklist before applying.
+            </p>
+
+            <form class="hero-search" onsubmit="goToSearch(event)">
+                <input
+                    type="text"
+                    id="homeSearchInput"
+                    placeholder="Search schemes (e.g., Pudhumai Penn, Scholarship, PM-KISAN, Bus)..."
+                    aria-label="Search schemes"
+                >
+                <button type="submit">Search Schemes</button>
+            </form>
+
+            <div class="hero-cta-row">
+                <a href="eligibility.html">✦ Check My Eligibility</a>
+                <a href="checklist.html">✓ Prepare Documents</a>
+                <a href="schemes.html">Browse All 20+ Schemes →</a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <img src="tamilnadu-hero.png" alt="Welcome to NammaGuide — Tamil Nadu Government Schemes Guide">
+        </div>
+    </div>
+</section>
+
+<section class="stats-strip">
+    <div class="stats-inner">
+        <div class="stat-item">
+            <strong id="totalSchemesCount">20+</strong>
+            <span>Verified TN &amp; Central Schemes</span>
+        </div>
+        <div class="stat-item">
+            <strong>100% Private</strong>
+            <span>No Aadhaar, OTP, or Login Needed</span>
+        </div>
+        <div class="stat-item">
+            <strong>தமிழ் + English</strong>
+            <span>Bilingual Scheme Titles &amp; Guidance</span>
+        </div>
+        <div class="stat-item">
+            <strong>Direct Official Links</strong>
+            <span>Verified .tn.gov.in &amp; .gov.in Portals</span>
+        </div>
+    </div>
+</section>
+
+<main class="container">
+
+    <div class="section-header">
+        <div>
+            <h2>❖ Browse by Citizen Profile</h2>
+            <p>Select a category to jump straight to relevant schemes in the directory.</p>
+        </div>
+        <a href="schemes.html" class="view-all-link">View Full Directory →</a>
+    </div>
+
+    <div class="category-grid">
+        <a href="schemes.html?category=education" class="cat-card">
+            <div class="cat-icon">🎓</div>
+            <h3>Students &amp; Youth</h3>
+            <div class="cat-tamil">மாணவர்கள் மற்றும் இளைஞர்கள்</div>
+            <p>Pudhumai Penn, Tamil Pudhalvan, Naan Mudhalvan skill courses, and Post/Pre-Matric scholarships.</p>
+        </a>
+
+        <a href="schemes.html?category=welfare" class="cat-card">
+            <div class="cat-icon">👩</div>
+            <h3>Women &amp; Social Welfare</h3>
+            <div class="cat-tamil">மகளிர் மற்றும் சமூக நலன்</div>
+            <p>Kalaignar Magalir Urimai Thittam, Vidiyal Payanam zero-ticket bus travel, pensions, and rural housing.</p>
+        </a>
+
+        <a href="schemes.html?category=health" class="cat-card">
+            <div class="cat-icon">🏥</div>
+            <h3>Healthcare &amp; Maternity</h3>
+            <div class="cat-tamil">மருத்துவம் மற்றும் மகப்பேறு நலன்</div>
+            <p>CMCHISTN ₹5 lakh health cover, Dr. Muthulakshmi Reddy maternity aid, and Innuyir Kaappom 48 trauma care.</p>
+        </a>
+
+        <a href="schemes.html?category=agriculture" class="cat-card">
+            <div class="cat-icon">🌾</div>
+            <h3>Farmers &amp; Dairy Livelihood</h3>
+            <div class="cat-tamil">விவசாயிகள் மற்றும் கால்நடை வளர்ப்பு</div>
+            <p>PM-KISAN ₹6,000 annual income support, milch animal loans, and small/marginal farmer grants.</p>
+        </a>
+
+        <a href="schemes.html?category=business" class="cat-card">
+            <div class="cat-icon">🏢</div>
+            <h3>MSME &amp; Entrepreneurs</h3>
+            <div class="cat-tamil">தொழில் முனைவோர் மற்றும் சிறு தொழில்கள்</div>
+            <p>Annal Ambedkar Business Champions Scheme (AABCS) capital subsidies and interest subvention.</p>
+        </a>
+
+        <a href="updates.html" class="cat-card">
+            <div class="cat-icon">🏛️</div>
+            <h3>Official e-Sevai &amp; Portals</h3>
+            <div class="cat-tamil">அரசு இணையதளங்கள் மற்றும் இ-சேவை</div>
+            <p>Direct links to TNeGA e-District, SSP Scholarship Portal, KMUT, and anti-scam verification tips.</p>
+        </a>
+    </div>
+
+    <div class="section-header">
+        <div>
+            <h2>❖ Citizen Self-Service Tools</h2>
+            <p>Interactive guides built to save time before you apply.</p>
+        </div>
+    </div>
+
+    <div class="tools-grid">
+        <div class="tool-card">
+            <div class="tool-eyebrow">STEP 1 • DISCOVER</div>
+            <h3>Smart Eligibility Checker</h3>
+            <p>Answer 3 quick, non-sensitive questions about your role and background to filter schemes matched to you.</p>
+            <a href="eligibility.html">Check Eligibility →</a>
+        </div>
+
+        <div class="tool-card">
+            <div class="tool-eyebrow">STEP 2 • PREPARE</div>
+            <h3>Interactive Document Checklist</h3>
+            <p>Tick off certificates you already hold, track your readiness bar, and print a clean checklist for e-Sevai.</p>
+            <a href="checklist.html">Open Checklist →</a>
+        </div>
+
+        <div class="tool-card">
+            <div class="tool-eyebrow">STEP 3 • VERIFY</div>
+            <h3>Official Government Portals</h3>
+            <p>Access verified .tn.gov.in and .gov.in portals directly to submit applications or check payment status.</p>
+            <a href="updates.html">View Official Links →</a>
+        </div>
+    </div>
+
+    <div class="section-header">
+        <div>
+            <h2>❖ Featured Flagship Schemes</h2>
+            <p>Popular Tamil Nadu and Central welfare programmes for citizens.</p>
+        </div>
+        <a href="schemes.html" class="view-all-link">Explore All Schemes →</a>
+    </div>
+
+    <div class="featured-grid" id="featuredGrid"></div>
+
+    <div class="disclaimer">
+        <strong>Independent Public-Service Guide Notice:</strong>
+        NammaGuide (நம்ம வழிகாட்டி) is an educational citizen guide and is not an official Tamil Nadu Government portal. We never collect Aadhaar numbers, bank credentials, or OTPs. Always confirm current Government Orders (G.O.s) and deadlines on official government websites before applying.
+    </div>
+
+</main>
+
+<footer>
+    <div>தமிழ்நாடு • TAMIL NADU HERITAGE &amp; PUBLIC SERVICES</div>
+    <strong>NammaGuide — நம்ம வழிகாட்டி</strong>
+    <div>Empowering citizens across Tamil Nadu with clear, verified scheme guidance.</div>
+</footer>
+
+<script src="schemes-data.js"></script>
+<script>
+if (typeof NAMMAGUIDE_SCHEMES !== "undefined") {
+    document.getElementById("totalSchemesCount").textContent = NAMMAGUIDE_SCHEMES.length + " Verified";
+
+    const featuredIds = [
+        "pudhumai-penn",
+        "tamil-pudhalvan",
+        "magalir-urimai",
+        "vidiyal-payanam",
+        "cmchistn-health",
+        "pm-kisan"
+    ];
+
+    const featuredGrid = document.getElementById("featuredGrid");
+    featuredIds.forEach(id => {
+        const scheme = NAMMAGUIDE_SCHEMES.find(s => s.id === id);
+        if (!scheme) return;
+
+        const card = document.createElement("article");
+        card.className = "scheme-card";
+        card.innerHTML = `
+            <div class="scheme-thumb">
+                <img src="${scheme.visual.url}" alt="${scheme.name}" onerror="this.style.display='none'">
+            </div>
+            <div class="scheme-body">
+                <span class="scheme-tag">${scheme.symbol} ${scheme.categoryLabel}</span>
+                <h3>${scheme.name}</h3>
+                <div class="scheme-tamil">${scheme.tamilName}</div>
+                <p>${scheme.shortDesc}</p>
+                <a href="scheme-details.html?id=${scheme.id}">View Details &amp; Documents →</a>
+            </div>
+        `;
+        featuredGrid.appendChild(card);
+    });
+}
+
+function goToSearch(event) {
+    event.preventDefault();
+    const query = document.getElementById("homeSearchInput").value.trim();
+    if (query) {
+        window.location.href = "schemes.html?q=" + encodeURIComponent(query);
+    } else {
+        window.location.href = "schemes.html";
+    }
+}
+</script>
+
+</body>
+</html>
